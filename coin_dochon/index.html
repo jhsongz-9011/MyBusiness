@@ -1,1 +1,416 @@
-#coin_dochon
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1C0F2E">
+<meta name="robots" content="noindex">
+<title>판타스틱 코인 노래연습장 성남도촌점 · 이용 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1C0F2E; --card:#2A1840; --line:#4B2C6B; --line2:#6A4A8C;
+  --text:#FFF2FB; --muted:#D9C3E8; --dim:#A991C2;
+  --pink:#FF4FD8; --pink2:#FF6FCB; --pink3:#FF8FE0; --cyan:#3EE6FF; --orange:#FF9A3C;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input{font-family:inherit}
+a{color:var(--cyan)}
+[hidden]{display:none!important}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 48px;background:radial-gradient(ellipse at 50% 0%,#4A1B5C 0%,var(--bg) 55%);min-height:100vh;display:flex;flex-direction:column;gap:18px}
+.jua{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400}
+.bhs{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400}
+
+.banner{border-radius:20px;padding:3px;background:linear-gradient(135deg,var(--pink),var(--orange) 50%,var(--cyan));box-shadow:0 0 20px rgba(255,79,216,.4)}
+.banner img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 30%;border-radius:17px}
+
+/* 방 고르기 */
+.picker{display:flex;flex-direction:column;gap:14px;padding:20px 16px;border-radius:22px;background:var(--card);border:2px solid var(--pink);box-shadow:0 0 22px rgba(255,79,216,.35)}
+.picker h1{margin:0;display:flex;align-items:center;gap:10px;font-size:27px;line-height:1.3}
+.picker p{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px;padding-top:6px}
+.room{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:60px;border-radius:12px;border:1.5px solid #F7B8E6;background:linear-gradient(180deg,#fff,#F1E4F8);color:#3A1A55;font-family:'Black Han Sans',sans-serif;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 4px 0 #B48AD0,0 0 10px rgba(255,79,216,.35);-webkit-tap-highlight-color:transparent}
+.room small{font-family:'Noto Sans KR',sans-serif;font-size:11px;font-weight:700;color:#7A3FA0;margin-top:3px}
+.room:active{transform:translateY(3px);box-shadow:0 1px 0 #B48AD0}
+.room.on{border:2px solid #FFC4EF;background:linear-gradient(180deg,#FF72D4,#DE2AAE);color:#fff;box-shadow:0 4px 0 #94186F,0 0 18px rgba(255,79,216,.9)}
+.room.on small{color:#FFE3F6}
+.legend{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.legend b{display:inline-block;padding:1px 6px;border-radius:5px;background:#F1E4F8;color:#7A3FA0;font-size:11px}
+
+/* 현재 방 */
+.roomtitle{display:flex;flex-direction:column;gap:6px;padding:0 4px}
+.roomtitle h1{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:27px;line-height:1.3}
+.pill{position:relative;display:inline-flex;align-items:center;gap:8px;margin:0 4px;padding:6px 18px 6px 14px;border:2.5px solid var(--pink);border-radius:999px;background:var(--card);color:var(--pink3);font-size:30px;text-shadow:0 0 10px rgba(255,79,216,.8);box-shadow:0 0 14px rgba(255,79,216,.7),inset 0 0 10px rgba(255,79,216,.35)}
+.spark{position:absolute;left:-14px;top:-26px;filter:drop-shadow(0 0 4px rgba(255,210,63,.8))}
+.tag-time{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--cyan);color:var(--bg);font-family:'Noto Sans KR',sans-serif;font-size:14px;font-weight:700}
+.linkbtn{align-self:flex-start;padding:6px 0;border:none;background:none;color:var(--muted);font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* 결제 수단 안내 */
+.ways{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.way{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.5}
+.chip{flex-shrink:0;padding:2px 10px;border-radius:999px;color:var(--bg);font-size:15px;font-weight:700}
+.way .linkbtn{color:var(--orange);font-weight:700;padding:4px 0}
+
+/* 탭 */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:end;padding:0 10px}
+.tab{position:relative;height:46px;border:1.5px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;background:#1F1236;color:#C9B6DC;font-family:'Jua',sans-serif;font-size:17px;cursor:pointer}
+.tab.on{z-index:1;height:54px;margin-bottom:-1.5px;border:1.5px solid var(--pink);border-bottom:1.5px solid var(--card);border-radius:16px 16px 0 0;background:var(--card);color:var(--pink3);font-size:19px;text-shadow:0 0 8px rgba(255,79,216,.7)}
+.tab:disabled{border-style:dashed;background:#1A0F29;color:#7E6A96;cursor:not-allowed}
+.soon{position:absolute;top:-10px;right:4px;padding:2px 7px;border-radius:999px;background:var(--line);color:#E9DDF3;font-family:'Noto Sans KR',sans-serif;font-size:12px;font-weight:700}
+.panel{display:flex;flex-direction:column;gap:20px;padding:22px 18px;border-radius:22px;background:var(--card);border:1.5px solid var(--pink);box-shadow:0 0 18px rgba(255,79,216,.22)}
+
+.step{display:flex;flex-direction:column;gap:10px}
+.st{font-family:'Jua',sans-serif;font-size:20px;color:var(--text)}
+.st em{font-style:normal;color:var(--pink2)}
+.hint{font-size:15px;color:var(--muted)}
+.hr{height:1px;background:var(--line)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.segbtn{height:56px;border-radius:999px;border:2px solid var(--line2);background:var(--bg);color:#E9DDF3;font-size:19px;font-weight:700;cursor:pointer}
+.segbtn.on{border-color:var(--pink);background:var(--pink);color:var(--bg);box-shadow:0 0 14px rgba(255,79,216,.5)}
+.onlytime{padding:12px 16px;border-radius:14px;background:var(--bg);border:1.5px solid var(--cyan);font-size:17px;line-height:1.5}
+.adds{display:grid;gap:8px}
+.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:68px;border-radius:16px;border:2px solid var(--cyan);background:var(--bg);color:var(--cyan);font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 0 10px rgba(62,230,255,.3)}
+.add.best{border-color:var(--orange);color:var(--orange);box-shadow:0 0 10px rgba(255,154,60,.35)}
+.add span{font-size:14px;font-weight:500;color:var(--muted)}
+.add:active{transform:scale(.97)}
+.total{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line)}
+.total b{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:26px;color:var(--cyan)}
+.reset{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line2);background:transparent;color:#E9DDF3;font-size:15px;font-weight:700;cursor:pointer}
+.amount{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:var(--bg)}
+.amount span:first-child{font-size:17px;color:var(--muted)}
+.amount .bhs{font-size:32px;color:var(--orange)}
+.acct{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:var(--bg)}
+.acct .bank{font-size:17px;font-weight:700;color:var(--muted)}
+.acct .num{font-size:clamp(24px,7.4vw,30px);font-weight:700;letter-spacing:1px;color:#fff;white-space:nowrap}
+.big{display:flex;align-items:center;justify-content:center;height:56px;border-radius:999px;border:none;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer}
+.big.grad{background:linear-gradient(90deg,var(--pink),var(--orange));color:var(--bg);box-shadow:0 0 16px rgba(255,79,216,.4)}
+.big.cyan{background:var(--cyan);color:var(--bg);box-shadow:0 0 16px rgba(62,230,255,.4)}
+.big.off{border:1.5px dashed var(--line2);background:var(--bg);color:var(--dim);cursor:not-allowed;font-size:17px}
+input.text{height:54px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg);color:var(--text);font-size:19px;width:100%}
+input.text::placeholder{color:var(--dim)}
+.msg{padding:14px 16px;border-radius:14px;border:1.5px dashed var(--cyan);background:var(--bg)}
+.msg div:first-child{font-size:15px;color:var(--muted)}
+.msg div:last-child{font-size:22px;font-weight:700;line-height:1.4;color:var(--cyan);word-break:break-all}
+.notes{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:var(--bg)}
+.notes div{display:flex;gap:8px;font-size:16px;line-height:1.5;color:var(--muted)}
+.notes div::before{content:"";flex-shrink:0;margin-top:9px;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.notes b{color:var(--text)}
+.locked{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 10px;text-align:center}
+
+/* 카드 결제 방법 */
+.cstep{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:18px;background:var(--bg)}
+.cstep .row{display:flex;gap:12px;align-items:flex-start;font-size:18px;line-height:1.5}
+.num{flex-shrink:0}
+.cnum{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--orange);color:var(--bg);font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cstep img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+
+/* 이용안내 */
+.box{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:var(--bg)}
+.box .lbl{font-size:15px;font-weight:700}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:18px}
+.info{display:flex;justify-content:space-between;gap:12px;font-size:17px}
+.info>span:first-child{color:var(--muted);flex-shrink:0}
+.info>span:last-child{text-align:right}
+.info small{display:block;font-size:15px;color:var(--muted)}
+.ask{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:var(--bg);font-size:17px}
+.ask::before{content:"";flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--pink2);box-shadow:0 0 6px rgba(255,79,216,.8)}
+
+.contact{display:flex;flex-direction:column;gap:12px;padding:20px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.contact .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.outline{display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1.5px solid var(--cyan);color:var(--cyan);font-size:17px;font-weight:700;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 20px;border-radius:999px;background:#fff;color:var(--bg);font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="banner"><img src="images/banner.jpg" alt="판타스틱 코인 노래연습장 성남도촌점 — 헤드폰을 쓰고 마이크를 든 고양이가 '언제든지, 신나게 노래해요!'라고 말하는 네온 배너"></div>
+
+  <!-- 방 고르기 -->
+  <section class="picker" id="picker" hidden>
+    <h1 class="jua"><svg aria-hidden="true" width="28" height="32" viewBox="0 0 28 32" fill="none" stroke="#FF8FE0" stroke-width="2.4" stroke-linejoin="round" style="flex-shrink:0;filter:drop-shadow(0 0 5px rgba(255,79,216,.8))"><rect x="5" y="3" width="18" height="26" rx="2"/><path d="M2 29h24"/><circle cx="18" cy="17" r="1.6" fill="#FF8FE0"/></svg>몇 번 방에 계신가요?</h1>
+    <p>문 옆에 붙은 번호판을 확인하고 같은 번호를 눌러주세요.</p>
+    <div class="rooms" id="rooms"></div>
+    <div class="legend"><b>시간제</b> 표시가 있는 방은 시간제로만 이용할 수 있어요.</div>
+  </section>
+
+  <!-- 현재 방 -->
+  <section class="roomtitle" id="roomTitle" hidden>
+    <h1 class="jua">현재 <span class="pill"><svg aria-hidden="true" width="22" height="28" viewBox="0 0 22 28" fill="none" stroke="#FF8FE0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px rgba(255,79,216,.8))"><rect x="6" y="2" width="10" height="15" rx="5"/><path d="M6 8h10M6 12h10"/><path d="M3 13a8 8 0 0 0 16 0"/><path d="M11 21v5M7 26h8"/></svg><span id="roomLabel">3번 방</span><svg class="spark" aria-hidden="true" width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"><path d="M6 18L3 8M13 15l2-12M19 18l5-7"/></svg></span> 입니다</h1>
+    <div id="timeOnlyTag" hidden><span class="tag-time">시간제 전용 방</span></div>
+    <button type="button" class="linkbtn" id="changeRoom">방 번호가 다른가요? 다시 고르기</button>
+  </section>
+
+  <!-- 결제 수단 -->
+  <section class="ways">
+    <div class="way"><span class="chip" style="background:var(--orange)">카드</span><span style="display:flex;flex-direction:column;gap:4px"><span>방 안 기계에서 <b>바로 결제</b>하시면 돼요.</span><button type="button" class="linkbtn" id="openCard">카드로 결제하는 방법 보기 ›</button></span></div>
+    <div class="way"><span class="chip" style="background:var(--cyan)">이체</span><span><b>노래 시작 전에</b> 아래 순서대로 보내주세요.</span></div>
+  </section>
+
+  <section>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" data-tab="pay">계좌이체</button>
+      <button type="button" class="tab" data-tab="guide">이용안내</button>
+      <button type="button" class="tab" data-tab="event" id="eventTab" disabled>이벤트<span class="soon">준비중</span></button>
+    </div>
+    <div class="panel">
+
+      <!-- 방 미선택 -->
+      <div class="locked" id="payLocked" hidden>
+        <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#FF8FE0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 6px rgba(255,79,216,.7))"><path d="M20 34V8M9 19l11-11 11 11"/></svg>
+        <div class="jua" style="font-size:22px">위에서 방 번호를 먼저 골라주세요</div>
+        <div style="font-size:16px;line-height:1.5;color:var(--muted)">방을 고르면 이체 순서가 열려요.</div>
+      </div>
+
+      <!-- 계좌이체 -->
+      <div id="payMain" hidden style="display:flex;flex-direction:column;gap:20px">
+        <div class="step">
+          <div class="st"><em>1.</em> 방 종류를 골라주세요</div>
+          <div class="seg" id="typeSeg">
+            <button type="button" class="segbtn" data-type="coin">코인</button>
+            <button type="button" class="segbtn" data-type="time">시간</button>
+          </div>
+          <div class="onlytime" id="onlyTime" hidden>이 방은 <b style="color:var(--cyan)">시간제 전용</b> 방이에요. 시간만 골라주세요.</div>
+        </div>
+
+        <div class="step">
+          <div class="st" id="step2Title"><em>2.</em> 넣을 곡 수만큼 눌러주세요</div>
+          <div class="hint">누를 때마다 더해져요.</div>
+          <div class="adds" id="adds"></div>
+          <div class="total"><span style="font-size:17px">지금까지 <b id="totalNum">0</b><span id="totalUnit">곡</span></span><button type="button" class="reset" id="reset">다시 고르기</button></div>
+        </div>
+
+        <div class="amount"><span>보내실 금액</span><span class="bhs" id="amount">0원</span></div>
+
+        <div class="hr"></div>
+
+        <div class="step">
+          <div class="st"><em>3.</em> 이 계좌로 <span style="color:var(--orange)">본인 이름</span>으로 보내주세요</div>
+          <div class="acct"><div class="bank">카카오뱅크 · 예금주 송정훈</div><div class="num">3333-02-9992218</div></div>
+          <button type="button" class="big grad" id="copyAcct">계좌번호 복사하기</button>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="step">
+          <div class="st"><em>4.</em> 보내셨으면 사장님께 문자 한 통!</div>
+          <label for="depositor" class="hint" style="font-size:16px">이체할 때 쓴 이름을 적어주세요</label>
+          <input id="depositor" class="text" type="text" placeholder="예: 홍길동" autocomplete="name">
+          <div class="msg"><div>보낼 문자 내용</div><div id="message"></div></div>
+          <a class="big cyan" id="smsBtn" href="#">이 내용으로 문자 보내기</a>
+          <button type="button" class="big off" id="smsOff" disabled>먼저 곡 수나 시간을 골라주세요</button>
+          <div class="notes">
+            <div><span>문자 앱이 열리면 <b>전송</b>을 꼭 눌러주세요.</span></div>
+            <div><span>확인되면 보통 <b>3분 안에</b> 넣어드려요. 늦어지면 전화 주세요.</span></div>
+            <div><span>여럿이 나눠 내실 땐 <b>각자 이체하고 각자 문자</b> 보내주세요.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 카드 결제 방법 -->
+      <div id="cardGuide" hidden style="display:flex;flex-direction:column;gap:16px">
+        <button type="button" class="linkbtn" id="closeCard">‹ 이체 안내로 돌아가기</button>
+        <div class="jua" style="font-size:24px">카드로 결제하는 방법</div>
+        <div class="cstep"><div class="row"><span class="cnum">1</span><span>이 <b style="color:var(--orange)">결제하기</b> 버튼을 눌러주세요.</span></div><img src="images/pay-button.jpg" alt="신용·체크·QR코드 결제하기라고 적힌 둥근 버튼" loading="lazy"></div>
+        <div class="cstep"><div class="row"><span class="cnum">2</span><span>이 화면이 나오면</span></div><img src="images/pay-method.jpg" alt="무엇으로 결제하세요 화면: 카드결제, 카카오페이, 네이버페이, 페이코" loading="lazy"></div>
+        <div class="cstep"><div class="row"><span class="cnum">3</span><span>리모컨의 <b style="color:var(--cyan)">방향키</b>로 결제 방법을 선택해주세요.</span></div><img src="images/remote.jpg" alt="리모컨의 방향키와 가운데 선택 버튼" loading="lazy"></div>
+        <div class="cstep"><div class="row"><span class="cnum">4</span><span>원하시는 <b style="color:var(--orange)">금액</b>을 골라주세요.</span></div><img src="images/pay-amount.jpg" alt="얼마나 결제하세요 화면" loading="lazy"></div>
+        <div class="cstep"><div class="row"><span class="cnum">5</span><span><b style="color:var(--orange)">카드</b>로 결제해주세요.<br><span style="font-size:16px;color:var(--muted)">결제기 투입구에 IC칩 방향을 맞춰 꽂아주세요.</span></span></div><img src="images/card-slot.jpg" alt="IC칩 방향으로 넣어주세요라고 적힌 신용카드 투입구" loading="lazy"></div>
+      </div>
+
+      <!-- 이용안내 -->
+      <div id="guide" hidden style="display:flex;flex-direction:column;gap:22px">
+        <div class="step">
+          <div class="jua" style="font-size:22px">요금 안내</div>
+          <div class="box"><div class="lbl" style="color:var(--pink2)">일반 방 · 코인</div><div class="line"><span>1곡</span><b>500원</b></div><div class="line"><span>22곡</span><b style="color:var(--orange)">10,000원</b></div></div>
+          <div class="box"><div class="lbl" style="color:var(--cyan)">일반 방 · 시간</div><div class="line"><span>30분</span><b>5,000원</b></div><div class="line"><span>70분</span><b style="color:var(--orange)">10,000원</b></div></div>
+          <div class="box"><div class="lbl" style="color:var(--cyan)">시간제 방 (6·7·9·10번)</div><div class="line"><span>20분</span><b>5,000원</b></div><div class="line"><span>50분</span><b style="color:var(--orange)">10,000원</b></div></div>
+        </div>
+        <div class="step">
+          <div class="jua" style="font-size:22px">이용 정보</div>
+          <div class="info"><span>영업시간</span><span>오전 10시 ~ 밤 12시 30분</span></div>
+          <div class="info"><span>와이파이</span><span>iptime5G<small>비밀번호 없음</small></span></div>
+          <div class="info"><span>음료·음식</span><span>반입 불가<small>자판기를 이용해주세요. 꼭 부탁드려요!</small></span></div>
+          <div class="info"><span>충전기</span><span>입구 옆 카운터를<br>이용해주세요</span></div>
+        </div>
+        <div class="step">
+          <div class="jua" style="font-size:22px">이럴 땐 연락주세요</div>
+          <div class="ask">방을 옮기고 싶어요</div>
+          <div class="ask">코인 ↔ 시간으로 바꾸고 싶어요</div>
+          <div class="ask">그 밖의 모든 문의</div>
+          <div style="font-size:16px;line-height:1.5;color:var(--muted)">아래 <b style="color:var(--cyan)">문의하기</b>에서 전화나 문자 주세요.</div>
+        </div>
+      </div>
+
+      <!-- 이벤트 (준비중) -->
+      <div id="event" hidden></div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="jua" style="font-size:20px">문의하기</div>
+    <div style="font-size:17px;color:var(--muted)">0507-1414-1381</div>
+    <div class="two">
+      <a class="outline" href="tel:050714141381">전화하기</a>
+      <a class="outline" id="smsPlain" href="sms:050714141381">문자하기</a>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var PHONE = '050714141381';
+  var ACCOUNT = '3333029992218';
+  var ROOM_COUNT = 15;
+  var TIME_ONLY = [6, 7, 9, 10];
+  var PRICES = {
+    coin: [{ label: '+1곡', sub: '500원', add: 1, won: 500 }, { label: '+5곡', sub: '2,500원', add: 5, won: 2500 }, { label: '+22곡', sub: '10,000원', add: 22, won: 10000, best: true }],
+    time: [{ label: '+30분', sub: '5,000원', add: 30, won: 5000 }, { label: '+70분', sub: '10,000원', add: 70, won: 10000, best: true }],
+    timeOnly: [{ label: '+20분', sub: '5,000원', add: 20, won: 5000 }, { label: '+50분', sub: '10,000원', add: 50, won: 10000, best: true }]
+  };
+  var HAS_EVENT = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { room: null, picking: false, tab: 'pay', view: 'main', type: 'coin', qty: 0, won: 0, name: '' };
+
+  function store(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function validRoom(n) { n = parseInt(n, 10); return n >= 1 && n <= ROOM_COUNT ? n : null; }
+  function isTimeOnly(n) { return TIME_ONLY.indexOf(n) !== -1; }
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
+
+  var q = new URLSearchParams(location.search);
+  state.room = validRoom(q.get('room')) || validRoom(load('coin_dochon_room'));
+  if (state.room && isTimeOnly(state.room)) state.type = 'time';
+
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function smsHref(body) { return 'sms:' + PHONE + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(body); }
+
+  // 방 버튼
+  var roomsEl = $('rooms');
+  for (var i = 1; i <= ROOM_COUNT; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'room';
+      b.setAttribute('aria-label', n + '번 방' + (isTimeOnly(n) ? ' (시간제)' : ''));
+      b.innerHTML = n + (isTimeOnly(n) ? '<small>시간제</small>' : '');
+      b.addEventListener('click', function () {
+        if (state.room !== n) { state.qty = 0; state.won = 0; }
+        state.room = n; state.picking = false; state.tab = 'pay'; state.view = 'main';
+        state.type = isTimeOnly(n) ? 'time' : state.type;
+        store('coin_dochon_room', String(n));
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      roomsEl.appendChild(b);
+    })(i);
+  }
+
+  function renderAdds() {
+    var list = state.type === 'coin' ? PRICES.coin : (isTimeOnly(state.room) ? PRICES.timeOnly : PRICES.time);
+    var el = $('adds');
+    el.style.gridTemplateColumns = 'repeat(' + list.length + ',minmax(0,1fr))';
+    el.innerHTML = '';
+    list.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'add' + (p.best ? ' best' : '');
+      b.innerHTML = p.label + '<span>' + p.sub + '</span>';
+      b.addEventListener('click', function () { state.qty += p.add; state.won += p.won; render(); });
+      el.appendChild(b);
+    });
+  }
+
+  function render() {
+    var hasRoom = state.room != null;
+    var showPicker = !hasRoom || state.picking;
+    $('picker').hidden = !showPicker;
+    $('roomTitle').hidden = showPicker;
+    if (hasRoom) {
+      $('roomLabel').textContent = state.room + '번 방';
+      $('timeOnlyTag').hidden = !isTimeOnly(state.room);
+    }
+    Array.prototype.forEach.call(roomsEl.children, function (b, idx) {
+      var on = state.room === idx + 1;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('.tab').forEach(function (t) {
+      var on = t.dataset.tab === state.tab && !(state.tab === 'pay' && state.view === 'card');
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('eventTab').disabled = !HAS_EVENT;
+
+    var onPay = state.tab === 'pay';
+    $('cardGuide').hidden = !(onPay && state.view === 'card');
+    $('payLocked').hidden = !(onPay && state.view !== 'card' && !hasRoom);
+    $('payMain').hidden = !(onPay && state.view !== 'card' && hasRoom);
+    $('guide').hidden = state.tab !== 'guide';
+    $('event').hidden = state.tab !== 'event';
+
+    if (hasRoom) {
+      var timeOnly = isTimeOnly(state.room);
+      $('typeSeg').hidden = timeOnly;
+      $('onlyTime').hidden = !timeOnly;
+      document.querySelectorAll('.segbtn').forEach(function (b) { b.classList.toggle('on', b.dataset.type === state.type); });
+      $('step2Title').innerHTML = '<em>2.</em> ' + (state.type === 'coin' ? '넣을 곡 수만큼 눌러주세요' : '이용할 시간만큼 눌러주세요');
+      renderAdds();
+      $('totalNum').textContent = state.qty;
+      $('totalUnit').textContent = state.type === 'coin' ? '곡' : '분';
+      $('amount').textContent = fmt(state.won) + '원';
+      var msg = state.room + '번/' + fmt(state.won) + '원/' + (state.type === 'coin' ? '코인' : '시간') + '/' + (state.name.trim() || '입금자명');
+      $('message').textContent = msg;
+      $('smsBtn').href = smsHref(msg);
+      $('smsBtn').hidden = state.won === 0;
+      $('smsOff').hidden = state.won !== 0;
+    }
+  }
+
+  document.querySelectorAll('.segbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (state.type !== b.dataset.type) { state.type = b.dataset.type; state.qty = 0; state.won = 0; }
+      render();
+    });
+  });
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      if (t.disabled) return;
+      state.tab = t.dataset.tab; state.view = 'main'; render();
+    });
+  });
+  $('changeRoom').addEventListener('click', function () { state.picking = true; render(); $('picker').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('openCard').addEventListener('click', function () { state.tab = 'pay'; state.view = 'card'; render(); $('cardGuide').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('closeCard').addEventListener('click', function () { state.view = 'main'; render(); });
+  $('reset').addEventListener('click', function () { state.qty = 0; state.won = 0; render(); });
+  $('depositor').addEventListener('input', function (e) { state.name = e.target.value; render(); });
+  $('smsBtn').addEventListener('click', function (e) { if (state.won === 0) e.preventDefault(); });
+
+  var toastTimer;
+  function toast(t) {
+    var el = $('toast'); el.textContent = t; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1800);
+  }
+  function copy(text) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(fallback); else fallback();
+    toast('계좌번호를 복사했어요');
+  }
+  $('copyAcct').addEventListener('click', function () { copy(ACCOUNT); });
+
+  render();
+})();
+</script>
+</body>
+</html>
